@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>Scientific Calculator</h2>
+
+  <input id="result" disabled>
+
+  <!-- SCIENTIFIC ROW -->
+  <div class="grid">
+    <button onclick="add('Math.sin(')">sin</button>
+    <button onclick="add('Math.cos(')">cos</button>
+    <button onclick="add('Math.tan(')">tan</button>
+    <button onclick="add('Math.sqrt(')">√</button>
+
+    <button onclick="add('Math.log10(')">log</button>
+    <button onclick="add('Math.log(')">ln</button>
+    <button onclick="add('**2')">x²</button>
+    <button onclick="add('Math.PI')">π</button>
+
+    <button onclick="add('(')">(</button>
+    <button onclick="add(')')">)</button>
+    <button onclick="clearResult()">C</button>
+    <button onclick="calculate()">=</button>
+
+    <!-- NORMAL CALCULATOR -->
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('/')">÷</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('*')">×</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('-')">−</button>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button onclick="add('+')">+</button>
+    <button onclick="del()">DEL</button>
+
+  </div>
+
+  <a class="string-link" href="string.html">String Operations</a>
+</div>
+
+<script>
+const display = document.getElementById("result");
+
+function add(val) {
+  display.value += val;
+}
+
+function calculate() {
+  try {
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error";
+  }
+}
+
+function clearResult() {
+  display.value = "";
+}
+function del() {
+  display.value = display.value.slice(0, -1);
+}
+</script>
+
+</body>
+</html>

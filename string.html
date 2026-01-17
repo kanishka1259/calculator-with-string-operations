@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>String Operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>String Operations</h2>
+
+  <div class="inputs">
+    <input id="s1" placeholder="String 1">
+    <input id="s2" placeholder="String 2 (optional)">
+  </div>
+
+  <div class="grid string-grid">
+    <button onclick="concat()">Concatenate</button>
+    <button onclick="lengthStr()">Length</button>
+    <button onclick="upper()">Uppercase</button>
+    <button onclick="lower()">Lowercase</button>
+    <button onclick="reverse()">Reverse</button>
+    <button onclick="compare()">Compare</button>
+    <button onclick="substring()">Substring</button>
+    <button onclick="clearAll()">Clear</button>
+  </div>
+
+  <div id="output"></div>
+
+  <a class="string-link" href="index.html">⬅ Back to Calculator</a>
+</div>
+
+<script>
+function concat() { output.innerText = s1.value + s2.value; }
+function lengthStr() { output.innerText = "Length: " + s1.value.length; }
+function upper() { output.innerText = s1.value.toUpperCase(); }
+function lower() { output.innerText = s1.value.toLowerCase(); }
+function reverse() { output.innerText = s1.value.split("").reverse().join(""); }
+function compare() {
+  output.innerText = (s1.value === s2.value) ? "Equal" : "Not Equal";
+}
+function substring() { output.innerText = s1.value.substring(0, 3); }
+function clearAll() {
+  s1.value = ""; s2.value = ""; output.innerText = "";
+}
+</script>
+
+</body>
+</html>
